@@ -1,0 +1,9 @@
+# Weekly pull requests for npm updates (Astro, Sveltia CMS, fonts, sitemap).
+# Nothing merges by itself: review the PR, check the Netlify deploy preview, then merge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
