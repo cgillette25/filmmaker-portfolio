@@ -46,7 +46,7 @@ const groups =
     <svg class="head__star" width="34" height="34" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0L9.5 6.5L16 8L9.5 9.5L8 16L6.5 9.5L0 8L6.5 6.5L8 0Z" fill="var(--orange)"></path></svg>
 
     <div class="wrap head__inner">
-      <div class="head__crumb"><a href="/">Home</a> <span>/</span> {category.label}</div>
+      <div class="head__crumb"><a href="/">Home</a> <span aria-hidden="true">/</span> {category.label}</div>
       <h1 class="head__h">{category.label}</h1>
       <p class="head__p">{category.blurb}{count > 0 ? ` ${countLabel(category, count)}.` : ''}</p>
     </div>
@@ -109,6 +109,7 @@ const groups =
   .head__star { position: absolute; top: 44px; right: 120px; }
   .head__crumb { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
   .head__crumb span { color: var(--ink3); }
+  .head__crumb a { display: inline-block; padding: 4px 0; margin: -4px 0; }
   .head__crumb a:hover { color: var(--cream); }
   .head__h { font-size: 56px; line-height: 1.04; margin-bottom: 18px; }
   .head__p { font-size: 18px; line-height: 1.62; color: var(--muted); margin: 0; max-width: 560px; }

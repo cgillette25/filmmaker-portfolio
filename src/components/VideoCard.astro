@@ -35,7 +35,6 @@ const meta = show
   data-video={videoId}
   data-title={title}
   data-description={description ?? ''}
-  aria-label={`Play ${title}`}
 >
   <span class="card__thumb">
     <span class={`duo duo--${tone}`} style="width:100%; aspect-ratio:16/9;">
@@ -49,7 +48,7 @@ const meta = show
     </span>
   </span>
   <span class="card__meta">
-    <span class="card__title">{title}</span>
+    <span class="card__title"><span class="sr-only">Play </span>{title}</span>
     <span class="card__sub">{meta}</span>
     {description && <span class="card__desc">{description}</span>}
   </span>
