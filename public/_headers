@@ -8,8 +8,8 @@
 # If you add a new top-level page, add its path to the public CSP rule below.
 #
 # HSTS: Netlify already sends "Strict-Transport-Security: max-age=31536000".
-# TODO(owner): once every cohanco.com subdomain is confirmed to serve HTTPS,
-# add includeSubDomains by putting this line under /* :
+# Optional hardening for later: once every cohanco.com subdomain is confirmed to
+# serve HTTPS, add includeSubDomains by putting this line under /* :
 #   Strict-Transport-Security: max-age=31536000; includeSubDomains
 # Do not add "preload".
 
@@ -45,10 +45,6 @@
 /privacy
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 /privacy/
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-/terms
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-/terms/
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 /accessibility
   Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

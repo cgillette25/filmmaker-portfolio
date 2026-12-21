@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+
+<Base title={`${title} | Cohan Co. Productions`} description={description}>
+  <section class="legal wrap">
+    <div class="eyebrow">LEGAL</div>
+    <h1>{title}</h1>
+    <div class="legal__body"><slot /></div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding-top: 56px; padding-bottom: 96px; }
+  .legal h1 { font-size: 48px; line-height: 1.05; margin: 12px 0 32px 0; }
+  .legal__body { max-width: 720px; font-size: 17px; line-height: 1.7; color: var(--muted); }
+  .legal__body :global(p) { margin: 0 0 20px 0; }
+  .legal__body :global(strong) { color: var(--cream); }
+  .legal__body :global(a) { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .legal { padding-top: 28px; padding-bottom: 56px; }
+    .legal h1 { font-size: 34px; }
+    .legal__body { font-size: 16px; }
+  }
+</style>
