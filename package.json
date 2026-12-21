@@ -3,11 +3,15 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "copy-cms": "node scripts/copy-cms.mjs",
+    "predev": "npm run copy-cms",
     "dev": "astro dev",
+    "prebuild": "npm run copy-cms",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@sveltia/cms": "5.15.0",
     "astro": "^7.2.9"
   }
 }
