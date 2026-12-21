@@ -1,0 +1,64 @@
+# Security headers, applied by Netlify to every response it serves.
+#
+# DESIGN RULE: no two rules in this file set the same header on the same URL.
+# Netlify's docs do not say how overlapping rules combine, so the strict public
+# CSP is listed per page (not as /*) and the looser /admin CSP is separate.
+# Only headers that are identical everywhere sit under /*.
+#
+# If you add a new top-level page, add its path to the public CSP rule below.
+#
+# HSTS: Netlify already sends "Strict-Transport-Security: max-age=31536000".
+# Optional hardening for later: once every cohanco.com subdomain is confirmed to
+# serve HTTPS, add includeSubDomains by putting this line under /* :
+#   Strict-Transport-Security: max-age=31536000; includeSubDomains
+# Do not add "preload".
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
+
+# ---- Public site: strict CSP -------------------------------------------------
+# img-src i.ytimg.com   video thumbnails
+# frame-src             the video lightbox (YouTube privacy-enhanced mode only)
+# style-src unsafe-inline  Astro emits scoped styles and the pages use style=""
+#                          attributes; scripts stay locked to 'self'.
+/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/shorts
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/shorts/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/dance
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/dance/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/verticals
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/verticals/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/series
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/series/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/privacy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/privacy/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/accessibility
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/accessibility/
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# ---- CMS (/admin): looser CSP, still no framing and no third-party scripts ----
+# api.github.com, github.com, api.netlify.com   sign-in and committing edits
+# raw/avatars.githubusercontent.com             repo files and the editor's avatar
+# cdn.jsdelivr.net                              the CMS's own UI fonts and icons
+# unpkg.com, www.githubstatus.com               the CMS's update and status checks
+#                                               (non-essential; editors only)
+# blob:, data:                                  image previews, web workers, and the CMS reading its own inline SVG
+/admin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://github.com https://i.ytimg.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' data: https://api.github.com https://github.com https://api.netlify.com https://raw.githubusercontent.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+/admin/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com https://github.com https://i.ytimg.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' data: https://api.github.com https://github.com https://api.netlify.com https://raw.githubusercontent.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

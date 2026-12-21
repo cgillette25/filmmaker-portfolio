@@ -7,6 +7,17 @@ export const SITE = {
   email: 'cohanco.productions@gmail.com',
 };
 
+/* What the footer and the legal pages call the company. This is the trade name used
+   across the whole site. If the company has a registered entity name (for example
+   with "LLC"), change legalName here and every page follows. */
+export const LEGAL = {
+  legalName: 'Cohan Co. Productions',
+  /** optional. Shown in the footer only when set. */
+  mailingAddress: undefined as string | undefined,
+  /** the day the legal pages were last checked */
+  reviewed: 'December 21, 2026',
+};
+
 export interface Person {
   name: string;
   role: string;

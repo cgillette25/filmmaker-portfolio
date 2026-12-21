@@ -1,0 +1,32 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { LEGAL, SITE } from '../lib/site';
+---
+
+<LegalPage title="Accessibility" description="How Cohan Co. Productions works toward an accessible website.">
+  <p>
+    <strong>Accessibility.</strong> {LEGAL.legalName} aims to make this website
+    usable for as many people as possible, and works toward the Web Content Accessibility
+    Guidelines (WCAG) 2.2 at level AA.
+  </p>
+
+  <p>
+    <strong>What we have done.</strong> We use semantic page structure, keyboard-operable controls,
+    a skip link, visible focus indicators, and text contrast checked against WCAG guidance. The
+    video player opens in a keyboard-accessible dialog.
+  </p>
+
+  <p>
+    <strong>Known limits.</strong> Our films are hosted on YouTube. Captions, transcripts and
+    audio description depend on what is published with each video and on YouTube's player. We are
+    working to improve what we control. Some parts of the site may not yet meet every guideline.
+  </p>
+
+  <p>
+    <strong>Tell us about a problem.</strong> If something on this site is hard to use, email
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the page and what happened. We aim to
+    reply promptly and to offer another way to get the information.
+  </p>
+
+  <p><strong>Last reviewed.</strong> {LEGAL.reviewed}.</p>
+</LegalPage>

@@ -1,0 +1,40 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { LEGAL, SITE } from '../lib/site';
+---
+
+<LegalPage title="Privacy Policy" description="What this website does and does not collect.">
+  <p><strong>Privacy Policy.</strong> Last updated: {LEGAL.reviewed}.</p>
+
+  <p>
+    <strong>What we collect.</strong> This website does not use cookies, analytics, advertising
+    trackers or forms. If you email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, we
+    receive your email address and whatever you choose to send, and we use it only to reply and to
+    discuss your project.
+  </p>
+
+  <p>
+    <strong>Third parties.</strong> Our hosting provider, Netlify, processes standard server logs
+    (such as IP address, browser type and pages requested) to deliver and protect the site. Video
+    thumbnails on our pages load from YouTube's image servers when the page opens, which means
+    Google receives your IP address. Videos play only after you click one. They are served by
+    YouTube in its privacy-enhanced mode and are governed by YouTube's and Google's terms and
+    privacy policies.
+  </p>
+
+  <p><strong>Sharing.</strong> We do not sell or share your personal information, and we do not use it for advertising.</p>
+
+  <p>
+    <strong>Your choices.</strong> You can ask us what personal information we hold about you, or
+    ask us to delete it, by emailing the address above. We respond within a reasonable time.
+  </p>
+
+  <p>
+    <strong>Children.</strong> This site is not directed to children under 13 and we do not
+    knowingly collect their information.
+  </p>
+
+  <p><strong>Changes.</strong> We may update this policy and will change the date above when we do.</p>
+
+  <p><strong>Contact.</strong> {LEGAL.legalName}, <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalPage>
